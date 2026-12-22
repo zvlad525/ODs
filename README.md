@@ -1,6 +1,6 @@
 # ODs
 
-Lean 4 proofs of nonexistence results for orthogonal designs.
+Lean 4 proofs of nonexistence and existence results for orthogonal designs.
 
 An orthogonal design OD(n; s_1, ..., s_u) is an n × n matrix D with entries 0, ±x_1, ..., ±x_u,
 where the x_i are commuting variables, such that D Dᵀ = (s_1 x_1² + ... + s_u x_u²) I.
@@ -36,11 +36,80 @@ Below, 1_m stands for m ones. The numbers s and t are positive integers, and x a
 | [`sevenst`](OD3/Statement.lean#L209-L216) | OD(n; 1_7, s, t), n ≡ 16 (mod 32) | st is a square and s, t are sums of two squares, or st is twice a square and s, t are of the form x² + 2y² |
 | [`eightst_0`](OD3/Statement.lean#L385-L392) | OD(n; 1_8, s, t), n ≡ 32 (mod 64) | st is a square or twice a square, and each of s, t is of the form x² + y² or x² + 2y² |
 
-Remark: `od_1111112t_x2_8y2` has the classical necessary condition t = x² + 2y² as a hypothesis. By
+Remark: the theorem [`od_1111112t_form`](OD4/FiveQ/StatementForm.lean#L46-L48) has the same conclusion without any extra hypothesis. The
+older `od_1111112t_x2_8y2` has the classical necessary condition t = x² + 2y² as a hypothesis. By
 the theory of Shapiro and Wolfe, a design of this type and order gives a rational 7 × 8 matrix P with
 P Pᵀ = diag(1, 1, 1, 1, 1, 2, t). This step is taken from the literature and is not proved here. The
 second step, that such a P exists only if t = x² + 2y², is [`alg5`](OD3/StatementRat2.lean#L76-L82). All the other theorems have no such
 hypothesis.
+
+## Complete answers
+
+Here q is any natural number and s, t are positive.
+
+| Theorem | Type | Orders | A design exists in some such order with k odd if and only if |
+| --- | --- | --- | --- |
+| [`ladder_iff`](OD4/Cell/Statement.lean#L43-L46) | (1_m, 2, 3), m ≥ 2 | n | (all orders n) 2^(⌊m/2⌋+2) divides n |
+| [`ones1_of_three_squares, ones1_not_4e8f7`](OD4/FiveQ/Complete.lean#L37-L47) | (1_(8q+1), t) | 4 · 16^q · k | t is a sum of three squares (see the remark below) |
+| [`ones2`](OD4/FiveQ/Complete.lean#L52-L55) | (1_(8q+2), t) | 4 · 16^q · k | t = x² + y² |
+| [`ones5`](OD4/FiveQ/Complete.lean#L58-L62) | (1_(8q+5), 2, t) | 8 · 16^q · k | t = x² + 8y² |
+| [`ones6`](OD4/FiveQ/Complete.lean#L65-L68) | (1_(8q+6), t) | 8 · 16^q · k | t = x² + y² |
+| [`ones7_eight`](OD4/FiveQ/Complete.lean#L71-L74) | (1_(8q+7), t) | 8 · 16^q · k | t is a square |
+| [`ones7`](OD4/FiveQ/Complete.lean#L77-L80) | (1_(8q+7), t) | 16^(q+1) · k | t = x² + y² or x² + 2y² |
+| [`ones8`](OD4/FiveQ/Complete.lean#L83-L86) | (1_(8q+8), t) | 16^(q+1) · k | t is a square or twice a square |
+| [`ones8_double`](OD4/FiveQ/Complete.lean#L89-L93) | (1_(8q+8), t) | 2 · 16^(q+1) · k | t = x² + y² or x² + 2y² |
+| [`ones9`](OD4/FiveQ/Complete.lean#L96-L100) | (1_(8q+9), t) | 2 · 16^(q+1) · k | t is a square or twice a square |
+| [`eights_two`](OD4/EightTwo/Complete.lean#L21-L26) | (1_(8q+8), s, t) | 2 · 16^(q+1) · k | st is a square and s = x² + y², or st is twice a square and s = x² + 2y² |
+
+If a design exists in one of these orders with k odd, then designs exist for all large k
+([`odd_k_iff_large_k`](OD4/FiveQ/Complete.lean#L105-L107)). Remark: for (1_(8q+1), t) the two theorems say that a design exists if t is
+a sum of three squares, and that none exists if t = 4^e (8f + 7). The classical theorem of Legendre, that every
+positive integer is of exactly one of these two forms, is not proved here.
+
+## Designs of order 4n with four or two variables
+
+The Asymptotic Sufficiency Conjecture of Eades says that a type that satisfies the algebraic conditions exists in all
+large orders 2^a k. For a = 2 it is proved here for the following types.
+
+| Theorem | Types |
+| --- | --- |
+| [`eades_two_any`](OD4/Pairs/Statement.lean#L65-L68) | the product of two of the four weights is a square |
+| [`eades_two_ratio_any`](OD4/Ratio/Statement.lean#L68-L72) | the product of two of the four weights is twice a square |
+| [`eades_two_families`](OD4/Ratio/Statement2.lean#L81-L85) | the squarefree parts of the weights are, in some order, those of g(1, 5, 6, 30) or g(2, 3, 10, 15), for any g ≥ 1 |
+
+The next designs exist in all orders 4n with n large, for all natural numbers g, m_1, ..., m_4.
+
+| Theorem | Types |
+| --- | --- |
+| [`theorem_ratio3`](OD4/Ratio/Statement.lean#L104-L106) | (gN m_1², 3gN m_2², 2g m_3², 6g m_4²), N = x² + 3y² |
+| [`theorem_family_2_3`](OD4/Ratio/Statement2.lean#L135-L137) | (2gN m_1², 3gN m_2², 2g m_3², 3g m_4²), N = 2x² + 3y² |
+| [`theorem_family_1_5`](OD4/Ratio/Statement4.lean#L23-L25) | (gN m_1², 5gN m_2², g m_3², 5g m_4²), N = x² + 5y² |
+| [`theorem_family_1_6`](OD4/Ratio/Statement5.lean#L23-L25) | (gN m_1², 6gN m_2², g m_3², 6g m_4²), N = 2x² + 3y² |
+| [`theorem_1_3_14_42`](OD4/Ratio/Statement3.lean#L63-L64) | (g m_1², 3g m_2², 14g m_3², 42g m_4²) |
+| [`theorem_1_3_26_78`](OD4/Ratio/Types26.lean#L19-L20) | (g m_1², 3g m_2², 26g m_3², 78g m_4²) |
+| [`theorem_1_3_38_114`](OD4/Ratio/Types38.lean#L19-L20) | (g m_1², 3g m_2², 38g m_3², 114g m_4²) |
+| [`theorem_1_3_62_186`](OD4/Ratio/Types62.lean#L19-L20) | (g m_1², 3g m_2², 62g m_3², 186g m_4²) |
+| [`theorem_1_3_86_258`](OD4/Ratio/Types86.lean#L19-L20) | (g m_1², 3g m_2², 86g m_3², 258g m_4²) |
+| [`eades_table`](OD4/Ratio/Statement.lean#L137-L139) | (1, 2, 11, 22), (2, 3, 10, 15), (3, 8, 10, 15), (2, 6, 7, 21) |
+
+[`hasWeak_quat`](OD4/Ratio/Statement3.lean#L26-L34) reduces the types (1, 3, s, 3s) to one row of four circulant matrices. Single designs:
+[OD(52; 1, 5, 6, 30)](OD4/Ratio/Statement2.lean#L24-L24), [OD(60; 1, 3, 14, 42)](OD4/Ratio/Statement3.lean#L58-L58).
+
+For two weights:
+
+| Theorem | Types, in all orders 4n with n large |
+| --- | --- |
+| [`theorem_A`](OD4/Two/Statement.lean#L105-L108) | (g a m², g b k²), where one of a, b is 1, 2, 3, 5 or 6 and ab is a sum of three squares |
+| [`theorem_B`](OD4/Two/Statement.lean#L122-L124) | (s, t), where st = x² + y² or st = x² + 2y² |
+
+## Ten variables, and full designs
+
+| Theorem | Statement |
+| --- | --- |
+| [`ten_variables_od`](OD4/TenVar/Statement.lean#L34-L38) | If an OD(32k; s_1, ..., s_10) exists, k odd, and an odd prime p divides at most two of the weights, then the exponent of p in s_1 ⋯ s_10 is even. |
+| [`full_family_d`](OD4/Full/Statement2.lean#L36-L37) | There is an OD(8(2g+1); 2_4, (4g)_4), without zeros, for g = 2^a, 3 · 2^a and 5 · 2^a. |
+| [`full_families`](OD4/Full/Statement.lean#L125-L128) | There are an OD(8(4g+3); 4, 4, 8, 8, (8g)_4) and an OD(8(4g+3); 6_4, (8g)_4), without zeros, for g = 2^a and 3 · 2^a. |
+| [`od96`](OD4/EightTwo/Statement.lean#L34-L34) | There is an OD(96; 1_8, 3, 6). |
 
 ## Rational families
 
@@ -57,9 +126,11 @@ equations above, without the conditions on the entries and the supports.
 | [`no_od_ladder_8q8`](OD3/Statement.lean#L313-L319) | There is no orthogonal design of this type in any order 2^(4q+5) k, k odd. |
 | [`no_int_rat_family_1111111_7`](OD3/StatementRat2.lean#L69-L73) | There is no rational family of type (1_7, 7) with integer entries in any order 16k, k odd. |
 
-So for a = 3 and for every a ≥ 4 with a ≡ 0 or 1 (mod 4) there are types for which the rational matrices
-exist in order 2^a, but no orthogonal design exists in any order 2^a k with k odd. These are counterexamples to
-the Asymptotic Sufficiency Conjecture of Eades.
+For every a ≥ 3 there is a type for which the algebraic conditions hold and the rational matrices exist in order 2^a, but no
+orthogonal design exists in any order 2^a k with k odd ([`strongFalse_all`](OD4/Eades/Statement.lean#L155-L155)). So the Asymptotic Sufficiency
+Conjecture of Eades is false for every a ≥ 3 ([`not_asymptoticSufficiency`](OD4/Eades/Statement.lean#L168-L168)). The types are (1_4, 2, 3)
+for a = 3, and for q ≥ 0: (1_(8q+7), 7) for a = 4q + 4, (1_(8q+9), 3) for a = 4q + 5, (1_(8q+10), 3) for a = 4q + 6, and
+(1_(8q+13), 2, 3) for a = 4q + 7.
 
 ## Building
 
@@ -78,8 +149,9 @@ The last command prints the axioms used by the main theorems. They are the three
 
 * `ODs/`: the types (1, 1, 1, 1, 2, 3) and (1_6, 2, 3), and the full statement for (1_m, 2, 3).
 * `OD2/`: the type (1_5, 2, t) in the orders n ≡ 8 (mod 16).
-* `OD3/`: the remaining types and the rational families.
+* `OD3/`: the types with seven, eight and nine ones, and the rational families.
+* `OD4/`: the complete answers, the conjecture of Eades for every a ≥ 3 and for a = 2, ten variables, and full designs.
 
-The statements are in the files `Statement*.lean`. `ODs/Example.lean` and `ODs/ExampleSix.lean` show
+The statements are in the files `Statement*.lean` and `Complete.lean`. `ODs/Example.lean` and `ODs/ExampleSix.lean` show
 that the hypotheses of the `ODs` statements can be met (in the orders 16 and 32), `CheckAll.lean`
 prints the axioms, and the other files contain the proofs.

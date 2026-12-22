@@ -1,5 +1,5 @@
 name = "ODs"
-defaultTargets = ["ODs", "OD2", "OD3"]
+defaultTargets = ["ODs", "OD2", "OD3", "OD4"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,7 @@ name = "OD2"
 
 [[lean_lib]]
 name = "OD3"
+
+[[lean_lib]]
+name = "OD4"
+globs = ["OD4.+"]
