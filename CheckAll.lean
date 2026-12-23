@@ -30,11 +30,16 @@ import OD4.Ratio.Statement2
 import OD4.Ratio.Statement3
 import OD4.Ratio.Statement4
 import OD4.Ratio.Statement5
+import OD4.Ratio.Statement7
 import OD4.Ratio.Types26
 import OD4.Ratio.Types38
 import OD4.Ratio.Types62
 import OD4.Ratio.Types86
+import OD4.Ratio.Types146
+import OD4.Ratio.Types182
+import OD4.Ratio.Types222
 import OD4.Two.Statement
+import OD4.Two.StatementSmall
 import OD4.Weak.Statement2
 import OD4.FiveQ.Example
 
@@ -265,3 +270,16 @@ import OD4.FiveQ.Example
 #print axioms OD4.Two.od36_11_23
 #print axioms OD4.Two.od36_15_19
 #print axioms OD4.Two.od_15_19
+#print axioms OD4.Ratio.weak_family_1_6_2_3
+#print axioms OD4.Ratio.theorem_family_1_6_2_3
+#print axioms OD4.Ratio.od_1_6_14_21
+#print axioms OD4.Two.small_sum
+#print axioms OD4.Ratio.weak_1_3_146_438
+#print axioms OD4.Ratio.od876_1_3_146_438
+#print axioms OD4.Ratio.theorem_1_3_146_438
+#print axioms OD4.Ratio.weak_1_3_182_546
+#print axioms OD4.Ratio.od876_1_3_182_546
+#print axioms OD4.Ratio.theorem_1_3_182_546
+#print axioms OD4.Ratio.weak_1_3_222_666
+#print axioms OD4.Ratio.od1068_1_3_222_666
+#print axioms OD4.Ratio.theorem_1_3_222_666

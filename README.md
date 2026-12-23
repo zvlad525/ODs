@@ -85,11 +85,15 @@ The next designs exist in all orders 4n with n large, for all natural numbers g,
 | [`theorem_family_2_3`](OD4/Ratio/Statement2.lean#L135-L137) | (2gN m_1², 3gN m_2², 2g m_3², 3g m_4²), N = 2x² + 3y² |
 | [`theorem_family_1_5`](OD4/Ratio/Statement4.lean#L23-L25) | (gN m_1², 5gN m_2², g m_3², 5g m_4²), N = x² + 5y² |
 | [`theorem_family_1_6`](OD4/Ratio/Statement5.lean#L23-L25) | (gN m_1², 6gN m_2², g m_3², 6g m_4²), N = 2x² + 3y² |
+| [`theorem_family_1_6_2_3`](OD4/Ratio/Statement7.lean#L23-L25) | (2gN m_1², 3gN m_2², g m_3², 6g m_4²), N = x² + 6y² |
 | [`theorem_1_3_14_42`](OD4/Ratio/Statement3.lean#L63-L64) | (g m_1², 3g m_2², 14g m_3², 42g m_4²) |
 | [`theorem_1_3_26_78`](OD4/Ratio/Types26.lean#L19-L20) | (g m_1², 3g m_2², 26g m_3², 78g m_4²) |
 | [`theorem_1_3_38_114`](OD4/Ratio/Types38.lean#L19-L20) | (g m_1², 3g m_2², 38g m_3², 114g m_4²) |
 | [`theorem_1_3_62_186`](OD4/Ratio/Types62.lean#L19-L20) | (g m_1², 3g m_2², 62g m_3², 186g m_4²) |
 | [`theorem_1_3_86_258`](OD4/Ratio/Types86.lean#L19-L20) | (g m_1², 3g m_2², 86g m_3², 258g m_4²) |
+| [`theorem_1_3_146_438`](OD4/Ratio/Types146.lean#L19-L20) | (g m_1², 3g m_2², 146g m_3², 438g m_4²) |
+| [`theorem_1_3_182_546`](OD4/Ratio/Types182.lean#L19-L20) | (g m_1², 3g m_2², 182g m_3², 546g m_4²) |
+| [`theorem_1_3_222_666`](OD4/Ratio/Types222.lean#L19-L20) | (g m_1², 3g m_2², 222g m_3², 666g m_4²) |
 | [`eades_table`](OD4/Ratio/Statement.lean#L137-L139) | (1, 2, 11, 22), (2, 3, 10, 15), (3, 8, 10, 15), (2, 6, 7, 21) |
 
 [`hasWeak_quat`](OD4/Ratio/Statement3.lean#L26-L34) reduces the types (1, 3, s, 3s) to one row of four circulant matrices. Single designs:
@@ -101,6 +105,7 @@ For two weights:
 | --- | --- |
 | [`theorem_A`](OD4/Two/Statement.lean#L105-L108) | (g a m², g b k²), where one of a, b is 1, 2, 3, 5 or 6 and ab is a sum of three squares |
 | [`theorem_B`](OD4/Two/Statement.lean#L122-L124) | (s, t), where st = x² + y² or st = x² + 2y² |
+| [`small_sum`](OD4/Two/StatementSmall.lean#L13-L15) | (s, t), where s + t ≤ 85 and st is a sum of three squares |
 
 ## Ten variables, and full designs
 

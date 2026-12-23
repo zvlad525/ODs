@@ -24,7 +24,7 @@ jobs:
       - name: Build the largest tables one at a time
         run: |
           for m in OD4.FiveQ.Base24 OD4.EightTwo.Double8 OD4.TenVar.Example OD4.Ratio.Tables \
-            OD4.Ratio.TableFam15 OD4.Ratio.TableFam16 OD4.Ratio.TableFam23 \
+            OD4.Ratio.TableFam15 OD4.Ratio.TableFam16 OD4.Ratio.TableFam1623 OD4.Ratio.TableFam23 \
             OD4.Ratio.Quat26 OD4.Ratio.Quat38 OD4.Ratio.Quat62 OD4.Ratio.Quat86; do
             lake build "$m"
           done
