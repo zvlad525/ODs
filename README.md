@@ -112,6 +112,14 @@ For two weights:
 | Theorem | Statement |
 | --- | --- |
 | [`ten_variables_od`](OD4/TenVar/Statement.lean#L34-L38) | If an OD(32k; s_1, ..., s_10) exists, k odd, and an odd prime p divides at most two of the weights, then the exponent of p in s_1 ⋯ s_10 is even. |
+| [`two_weights_od`](OD4/TwoP/Statement.lean#L35-L39) | If an OD(32k; s_1, ..., s_10) exists, k odd, p is an odd prime, s_i = pr and s_j = ps (i ≠ j) with r, s not divisible by p, and p divides no other weight, then −rs is a square modulo p. |
+| [`two_weights`](OD4/TwoP/Statement.lean#L23-L32) | The same for integer matrices X_l of order 32k with X_l X_lᵀ = c_l I and X_l X_mᵀ + X_m X_lᵀ = 0 for l ≠ m, without conditions on the entries. |
+| [`three_weights_a_od`](OD4/TwoQ/Statement.lean#L52-L57) | The same if exactly three weights are divisible by p, s_i = pr, s_j = ps, s_m = p² t with r, s, t not divisible by p: then −rs is a square modulo p. |
+| [`three_weights_b_od`](OD4/TwoQ/Statement.lean#L71-L76) | The same if s_i = pr, s_j = p² s, s_m = p² t: then −st is a square modulo p. |
+| [`three_weights_a, three_weights_b`](OD4/TwoQ/Statement.lean#L26-L49) | The last two statements for integer matrices, as for `two_weights`. |
+| [`no_od_of_excl`](OD4/TwoP/Statement.lean#L50-L53) | If two weights satisfy the hypotheses of `two_weights_od` for an odd prime p and −rs is not a square modulo p, then there is no OD of this type in any order 32k, k odd. |
+| [`no_od_of_exclA, no_od_of_exclB`](OD4/TwoQ/Statement.lean#L99-L130) | The same for the two criteria with three weights. |
+| [`no_od_seven_types`](OD4/TwoQ/Statement.lean#L155-L165) | There is no OD(32k; s), k odd, for s = (1,2,2,2,2,2,2,3,3,9), (1,2,2,2,2,3,3,4,4,9), (1,2,2,2,2,3,3,4,5,5), (1,2,2,2,3,3,4,5,5,5), (2,2,2,2,2,2,3,3,5,5), (2,2,2,2,2,2,3,3,7,7) or (2,2,2,2,3,3,4,4,5,5). |
 | [`full_family_d`](OD4/Full/Statement2.lean#L36-L37) | There is an OD(8(2g+1); 2_4, (4g)_4), without zeros, for g = 2^a, 3 · 2^a and 5 · 2^a. |
 | [`full_families`](OD4/Full/Statement.lean#L125-L128) | There are an OD(8(4g+3); 4, 4, 8, 8, (8g)_4) and an OD(8(4g+3); 6_4, (8g)_4), without zeros, for g = 2^a and 3 · 2^a. |
 | [`od96`](OD4/EightTwo/Statement.lean#L34-L34) | There is an OD(96; 1_8, 3, 6). |

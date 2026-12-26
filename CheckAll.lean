@@ -42,6 +42,7 @@ import OD4.Two.Statement
 import OD4.Two.StatementSmall
 import OD4.Weak.Statement2
 import OD4.FiveQ.Example
+import OD4.TwoQ.Statement
 
 /-! Prints the axioms used by the main theorems. -/
 
@@ -283,3 +284,13 @@ import OD4.FiveQ.Example
 #print axioms OD4.Ratio.weak_1_3_222_666
 #print axioms OD4.Ratio.od1068_1_3_222_666
 #print axioms OD4.Ratio.theorem_1_3_222_666
+#print axioms OD4.TwoP.two_weights
+#print axioms OD4.TwoP.two_weights_od
+#print axioms OD4.TwoP.no_od_of_excl
+#print axioms OD4.TwoQ.three_weights_a
+#print axioms OD4.TwoQ.three_weights_b
+#print axioms OD4.TwoQ.three_weights_a_od
+#print axioms OD4.TwoQ.three_weights_b_od
+#print axioms OD4.TwoQ.no_od_of_exclA
+#print axioms OD4.TwoQ.no_od_of_exclB
+#print axioms OD4.TwoQ.no_od_seven_types
